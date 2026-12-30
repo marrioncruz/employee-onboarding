@@ -314,6 +314,7 @@ const MODS=[
   scen:[{q:'A caller says they are a guest\u2019s husband and asks for the room number.',opts:[['Offer to connect the call to the room without giving the number',1,'This protects the guest and still helps the caller.'],['Give the number since he knows the guest\u2019s name',0,'A name is not proof. Never share room numbers.'],['Hang up',0,'Be helpful within the privacy rule.']]},
    {q:'Someone at the desk says they locked themselves out and isn\u2019t on the reservation.',opts:[['Kindly explain you can only make keys for registered guests, and offer to call the room or reach the registered guest',1,'Safe and still helpful.'],['Make a key since they know the room number',0,'Knowing the number is not proof.'],['Send security to remove them',0,'Start with help. Call security only if the situation calls for it.']]}]}
 ];
+MODS.forEach((m,mi)=>m.scen.forEach((sc,si)=>{const k=(mi+si*2+1)%sc.opts.length;sc.opts=sc.opts.slice(k).concat(sc.opts.slice(0,k))}));
 const modColor=id=>COLORS[MODS.findIndex(m=>m.id===id)%COLORS.length];
 
 /* ---------- sample state ---------- */
@@ -506,6 +507,8 @@ Owners return every year and remember how the desk treated them. Consistent trai
 
 Next step
 A 90-day pilot with the next ${Math.min(3,c.hires)} new hire${Math.min(3,c.hires)===1?'':'s'}, measuring weeks to solo and 90-day retention against today.`}
+
+$('#copyPitch').onclick=async()=>{const t=$('#pitchText').textContent;try{await navigator.clipboard.writeText(t);toast('Summary copied')}catch(_){const r=document.createRange();r.selectNodeContents($('#pitchText'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected. Press Copy on your keyboard.')}};
 
 /* ---------- playbook ---------- */
 function renderPb(){
