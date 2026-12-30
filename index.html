@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Desk Ready · new hire onboarding</title>
+<meta name="claude:search" content="A 90-day onboarding board for new front desk agents at a resort: a team board by phase, a step checklist per new hire with trainer and manager sign-offs, scenario practice with scores, and a business-case calculator with a copyable pitch summary. It looks like a star chart where finished phases join into a constellation. Also called an employee onboarding tracker or new hire training plan.">
+<meta name="description" content="Front Desk Ready: a 90-day onboarding system for new front desk agents at timeshare resorts. Sample data only.">
+<meta name="theme-color" content="#F4EEDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23F4EEDF' stroke='%231C1A17' stroke-width='1.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='18' cy='18' r='7' fill='%23FFD84C' stroke='%231C1A17' stroke-width='1.5'/%3E%3Ccircle cx='31' cy='11' r='2.5' fill='%231C1A17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EEDF,#12142A);--ink:light-dark(#1C1A17,#F1E9D8);--panel:light-dark(#D4E0BA,#2A3326);
+--sun:#FFD84C;--link:light-dark(#2340C8,#8C9BFF);--onlink:light-dark(#fff,#12142A);--path:light-dark(#D93A22,#FF6A4D);
+--soft:light-dark(#ebe3cf,#1b1e38);--line:light-dark(#cfc6b0,#3a3f63);--muted:light-dark(#5b5549,#b9b2a3);
+--sage:light-dark(#6f7f52,#c7d6a6);
+--body:"Instrument Sans",system-ui,sans-serif;--label:"Space Mono",ui-monospace,monospace;--disp:"Grenze Gotisch",serif;
+--pop:cubic-bezier(.3,1.4,.5,1);--rise:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--link)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand svg{flex:none;transition:transform .6s var(--pop)}
+.brand:hover svg{transform:rotate(90deg)}
+.brand b{font-family:var(--disp);font-size:28px;line-height:1}
+.brand span{font-family:var(--label);font-size:13px}
+.save{font-family:var(--label);font-size:13px;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;transition:background .2s,transform .2s var(--pop)}
+nav.tabs a:hover{background:var(--soft);transform:translateY(-1px)}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+main{padding:24px 0 60px}
+section[data-v]{display:none}section[data-v].on{display:block;animation:fade .35s var(--rise)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+.lede{max-width:68ch;margin:0 0 20px;font-size:17px}
+.mono{font-family:var(--label);font-size:13px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--link);color:var(--onlink);border:0;font-weight:600;text-decoration:none;transition:transform .2s var(--pop)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+.btn.sun{background:var(--sun);color:#1C1A17}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.panel{background:var(--panel);border-radius:16px;padding:20px}
+.cardx{background:var(--soft);border-radius:16px;padding:18px}
+/* stats */
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.stat{background:var(--soft);border-radius:16px;padding:14px 18px;min-width:150px;flex:1;animation:rise .5s var(--rise) both}
+.stat b{display:block;font-size:34px;line-height:1.1}
+.stat span{font-size:14px}
+.stat.warn{background:light-dark(#f7d3c9,#3a2020)}
+.stat.good{background:var(--panel)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+/* board */
+.board{display:grid;grid-template-columns:repeat(6,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
+.col{border-top:2px solid var(--ink);padding-top:10px}
+.col h3{font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.col h3 small{font-family:var(--label);font-weight:400;font-size:12px;color:var(--muted)}
+.col.drop{background:light-dark(rgba(255,216,76,.22),rgba(255,216,76,.08));border-radius:0 0 12px 12px}
+.hire{display:block;width:100%;text-align:left;background:var(--soft);border:0;border-radius:14px;padding:12px;margin:0 0 10px;border-left:6px solid var(--c,var(--link));animation:rise .45s var(--rise) both;transition:transform .2s var(--pop),box-shadow .2s}
+.hire:hover{transform:translateY(-3px);box-shadow:0 6px 0 -2px var(--ink)}
+.hire .top{display:flex;align-items:center;gap:10px}
+.hire b{font-size:16px;display:block}
+.hire small{display:block;color:var(--muted);font-size:13px}
+.ring{flex:none}
+.ring .tr{stroke:var(--line)}
+.ring .fg{stroke:var(--c,var(--link));stroke-linecap:round;transition:stroke-dashoffset .8s var(--rise)}
+.ring text{fill:var(--ink);font:700 11px var(--label)}
+.badge{display:inline-block;font:700 12px var(--label);padding:2px 9px;border-radius:999px;border:1.5px solid var(--ink);margin-top:6px}
+.badge.behind{background:var(--path);color:#fff;border-color:var(--path)}
+.badge.ok{background:var(--panel);color:light-dark(#1C1A17,#F1E9D8);border-color:transparent}
+.badge.done{background:var(--sun);color:#1C1A17;border-color:#1C1A17}
+/* chips */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 16px;align-items:center}
+.chips .l{flex:none;font:700 13px var(--label);margin-right:4px}
+.chip{flex:none;border:2px solid var(--ink);border-radius:999px;background:none;min-height:44px;padding:6px 14px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* constellation stepper */
+.stepper{margin:0 0 20px}
+.stepper svg{width:100%;height:auto;display:block}
+.stepper .ln{stroke:var(--line);stroke-width:2;stroke-dasharray:4 6}
+.stepper .ln.on{stroke:var(--ink);stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s var(--rise) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stepper .st{cursor:pointer}
+.stepper .st circle{fill:var(--bg);stroke:var(--ink);stroke-width:2;transition:r .3s var(--pop)}
+.stepper .st.done circle{fill:var(--sun);stroke:#1C1A17}
+.stepper .st.now circle{fill:var(--link);stroke:var(--link)}
+.stepper .st.sel circle{stroke-width:4}
+.stepper .st:hover circle{r:15}
+.stepper .st path{fill:#1C1A17}
+.stepper text{fill:var(--ink);font:600 13px var(--body);text-anchor:middle}
+.stepper text.sm{font:400 11px var(--label);fill:var(--muted)}
+.halo{fill:none;stroke:var(--link);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2s ease-out infinite}
+@keyframes halo{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2)}}
+/* hire page */
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.phead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 6px}
+.phead h2{margin:0;margin-right:auto}
+ul.ticks{list-style:none;margin:0;padding:0}
+ul.ticks li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+ul.ticks li:first-child{border-top:0}
+label.row{display:flex;gap:10px;align-items:flex-start;cursor:pointer;width:100%}
+.tick{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:50%;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.tick:checked{background:var(--sun);border-color:#1C1A17}
+.tick:checked::after{content:"";width:12px;height:12px;background:#1C1A17;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:pop .45s var(--pop)}
+@keyframes pop{from{transform:scale(0)}}
+.tick:checked+.tx .t{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.tx{flex:1}
+.tx small{display:block;color:var(--muted);font-size:13px}
+.who{font:700 11px var(--label);padding:1px 7px;border-radius:999px;border:1.5px solid currentColor;margin-left:6px;white-space:nowrap}
+.req{color:var(--path);font-weight:700}
+.go{font-size:13px;font-weight:600;margin-left:6px}
+.gate{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gate.ready{background:var(--sun);color:#1C1A17}
+.side>*{margin:0 0 16px}
+.fld{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--link);outline:none}
+.log{list-style:none;margin:0;padding:0;font-size:14px;max-height:260px;overflow:auto}
+.log li{padding:6px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.log li span:first-child{font-family:var(--label);font-size:12px;color:var(--muted);flex:none;width:58px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* training */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 26px}
+.mod{text-align:left;border:0;background:var(--soft);border-radius:16px;padding:16px;border-top:8px solid var(--c,var(--link));animation:rise .5s var(--rise) both;transition:transform .2s var(--pop)}
+.mod:hover{transform:translateY(-3px)}
+.mod[aria-pressed=true]{outline:3px solid var(--ink)}
+.mod .mono{color:var(--muted)}
+.pts{margin:6px 0 0;padding-left:20px}
+.pts li{margin:4px 0}
+.quiz{max-width:760px}
+.scen{background:var(--soft);border-radius:16px;padding:18px;margin:0 0 14px;animation:rise .4s var(--rise) both}
+.scen p.q{font-weight:600;font-size:17px;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--ink);background:var(--bg);border-radius:12px;padding:12px 14px;margin:0 0 8px;transition:transform .15s var(--pop),background .2s}
+.opt:hover:not([disabled]){transform:translateX(4px)}
+.opt.right{background:var(--panel);border-color:var(--sage)}
+.opt.wrong{background:light-dark(#f7d3c9,#3a2020);border-color:var(--path)}
+.opt[disabled]{cursor:default}
+.why{margin:6px 0 0;font-size:15px;padding:10px 12px;border-left:4px solid var(--sun);background:var(--bg);border-radius:0 10px 10px 0;animation:fade .3s}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0 20px}
+.score b{font-size:40px}
+/* business case */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.slider{margin:0 0 14px}
+.slider label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;gap:8px}
+.slider output{font-family:var(--label);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--link)}
+.bars{display:flex;flex-direction:column;gap:14px;margin:6px 0 16px}
+.barrow .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.track{height:26px;border-radius:999px;background:var(--bg);overflow:hidden;border:2px solid var(--ink)}
+.fill{height:100%;border-radius:999px;transition:width .7s var(--rise)}
+.big{font-size:clamp(36px,6vw,56px);font-weight:700;line-height:1}
+.values{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin:26px 0}
+.value{background:var(--soft);border-radius:16px;padding:16px;border-top:8px solid var(--c);animation:rise .5s var(--rise) both}
+.value svg{display:block;margin:0 0 8px}
+pre.copy{white-space:pre-wrap;background:var(--soft);padding:14px;border-radius:12px;font:14px/1.5 var(--label);max-height:320px;overflow:auto}
+/* playbook */
+.pb{border-top:2px solid var(--ink);padding:14px 0 6px;margin:0 0 10px}
+.pb h3{display:flex;gap:10px;align-items:center}
+.pbi{display:grid;grid-template-columns:minmax(0,1fr) 130px 110px 44px;gap:8px;align-items:center;padding:6px 0}
+@media(max-width:700px){.pbi{grid-template-columns:minmax(0,1fr) 110px 44px}.pbi .rq{grid-column:1/-1}}
+.pbi label{font-size:14px;display:flex;gap:6px;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:18px;line-height:1}
+dialog{border:2px solid var(--ink);border-radius:18px;background:var(--bg);color:var(--ink);padding:22px;width:min(520px,94vw)}
+dialog::backdrop{background:rgba(18,20,42,.45)}
+footer{border-top:2px solid var(--ink);padding:18px 0 30px;font-size:14px}
+.bk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 0}.bk .btn{font-size:14px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;opacity:0;transition:.35s var(--pop);pointer-events:none;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{padding:20px;border:2px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#team" aria-label="Front Desk Ready, team board">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="18" cy="18" r="7" fill="#FFD84C" stroke="#1C1A17" stroke-width="1.5"/><circle cx="31" cy="11" r="2.5" fill="currentColor"/></svg>
+    <span><b>Front Desk Ready</b> new hire onboarding</span>
+  </a>
+  <span class="save" id="save" aria-live="polite">Saved in this browser</span>
+</div>
+<div class="wrap"><nav class="tabs" aria-label="Sections">
+  <a href="#team">Team</a><a href="#hire">New hire</a><a href="#train">Training</a><a href="#case">Business case</a><a href="#playbook">Playbook</a>
+</nav></div></header>
+
+<main class="wrap">
+
+<section data-v="team" id="v-team">
+  <h1>Your new front desk agents</h1>
+  <p class="lede" id="teamLede">Every new agent follows the same 90 days, from paperwork before day one to signed off and working solo. Drag a card or open it to see what's next.</p>
+  <div class="stats" id="teamStats"></div>
+  <p><button class="btn" id="addHire" type="button">Add a new hire</button></p>
+  <div class="board" id="board" aria-label="New hires by phase"></div>
+</section>
+
+<section data-v="hire" id="v-hire">
+  <div class="chips" id="hireChips" role="group" aria-label="Choose a new hire"></div>
+  <div id="hireBody"></div>
+</section>
+
+<section data-v="train" id="v-train">
+  <h1>Training</h1>
+  <p class="lede">Six modules, each with the points to teach and real desk situations to practice. A score of 80% or better signs off that module's skill check for the new hire you pick.</p>
+  <div class="chips" id="trainChips" role="group" aria-label="Who is practicing"></div>
+  <div class="mods" id="mods"></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section data-v="case" id="v-case">
+  <h1>The business case</h1>
+  <p class="lede">Move the sliders to match your property. The numbers start as examples; every figure below comes from what you set here.</p>
+  <div class="calc">
+    <div class="cardx" id="sliders"></div>
+    <div class="panel" id="caseOut"></div>
+  </div>
+  <div class="values" id="values"></div>
+  <h2>One-page summary for a manager</h2>
+  <p class="muted">Built from your numbers above. Copy it into an email or a pitch deck.</p>
+  <pre class="copy" id="pitchText"></pre>
+  <p><button class="btn" id="copyPitch" type="button">Copy the summary</button></p>
+</section>
+
+<section data-v="playbook" id="v-playbook">
+  <h1>Playbook</h1>
+  <p class="lede">The steps every new agent follows. Rename, add or remove steps to match your property's policies; new hires use the playbook as it stands. Training text here is sample content to edit to your own standards.</p>
+  <p><button class="btn ghost" id="resetPb" type="button">Restore the sample playbook</button></p>
+  <div id="pb"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p><b>Sample data only.</b> Harbor Point Resort and every person here are made up. Keep real employee records in your HR system, not in a browser page.</p>
+  <p class="bk">Everything saves in this browser. <button class="btn ghost" type="button" id="bkSave">Back up</button>
+  <label class="btn ghost">Load a backup<input type="file" id="bkLoad" accept="application/json,.json" hidden></label>
+  <button class="btn ghost" type="button" id="bkReset">Start over with sample data</button> <span id="bkMsg" role="status"></span></p>
+</div></footer>
+
+<dialog id="dlg"><form method="dialog" id="hireForm">
+  <h2>Add a new hire</h2>
+  <label class="fld" for="fName">Name</label><input type="text" id="fName" required autocomplete="off">
+  <div class="row2">
+    <div><label class="fld" for="fStart">First day</label><input type="date" id="fStart" required></div>
+    <div><label class="fld" for="fShift">Shift</label><select id="fShift"><option>Morning</option><option>Swing</option><option>Night audit</option></select></div>
+  </div>
+  <label class="fld" for="fTrainer">Trainer</label><input type="text" id="fTrainer" autocomplete="off" placeholder="The lead agent who shadows them">
+  <p style="display:flex;gap:10px;margin-top:18px"><button class="btn" value="ok">Add to the board</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></p>
+</form></dialog>
+<dialog id="ask"><form method="dialog"><p id="askMsg" style="font-size:17px;margin:0 0 16px"></p><p style="display:flex;gap:10px;margin:0"><button class="btn" value="ok" id="askOk">Yes</button><button class="btn ghost" value="cancel">Cancel</button></p></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='fdr1', DAY=864e5;
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(n)=>iso(today().getTime()+n*DAY);
+const fmt=s=>parse(s).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const uid=()=>Math.random().toString(36).slice(2,9);
+const COLORS=['#2340C8','#6f7f52','#D93A22','#b38a00','#8C9BFF','#1C1A17'];
+
+/* ---------- sample playbook ---------- */
+const PB0=[
+ {id:'p0',name:'Before day 1',from:-14,to:0,blurb:'Everything ready so day one starts at the desk, not in paperwork.',items:[
+  ['HR paperwork finished in the HR system','manager',1],['Uniform and name badge ready','manager',1],['Property system and email logins made','manager',1],['Welcome message with parking, arrival time and who to ask for','manager',1],['Trainer picked and first two weeks of shifts set','manager',0]]},
+ {id:'p1',name:'Day 1',from:1,to:1,blurb:'Belonging first: the people, the property and how to stay safe.',items:[
+  ['Welcome and meet the front office team','trainer',1],['Property walk: towers, amenities, pool, owner lounge, sales center','trainer',1],['Safety and emergency procedures, fire exits, first aid kit','trainer',1],['Read the guest service standards','trainee',1],['Practice module: The resort and the timeshare model','trainee',1,'m1']]},
+ {id:'p2',name:'Week 1',from:2,to:7,blurb:'Learn the systems by watching and doing beside your trainer.',items:[
+  ['Property system basics: search, arrivals, room status','trainer',1],['Shadow 10 check-ins and 10 check-outs','trainee',1],['Make and program key cards','trainer',1],['Phone greeting and transfers','trainee',1],['Practice module: Check-in and check-out','trainee',1,'m2']]},
+ {id:'p3',name:'Weeks 2 and 3',from:8,to:21,blurb:'The timeshare part: owners, exchange guests and the tour desk.',items:[
+  ['Owner, rental and exchange arrivals: what is different for each','trainer',1],['Points and week reservations: read a confirmation','trainer',1],['Practice module: Owners and exchange guests','trainee',1,'m3'],['Cash drawer and payments with a supervisor','trainer',1],['Practice module: Tour desk referrals done right','trainee',1,'m4'],['Practice module: Service recovery','trainee',1,'m5']]},
+ {id:'p4',name:'Day 30',from:22,to:30,blurb:'First solo shifts with a lead nearby, then a check-in.',items:[
+  ['Three supervised solo shifts','trainee',1],['Practice module: Safety, privacy and escalation','trainee',1,'m6'],['30-day check-in with your manager','manager',1],['Trainer feedback recorded','trainer',0]]},
+ {id:'p5',name:'Days 31 to 90',from:31,to:90,blurb:'Working solo, growing skills, and a full sign-off.',items:[
+  ['Handles a full shift without help','trainer',1],['Cross-train one shift: swing or night audit','trainee',0],['60-day check-in','manager',1],['90-day review and full sign-off','manager',1]]}
+];
+const freshPb=()=>PB0.map(p=>({id:p.id,name:p.name,from:p.from,to:p.to,blurb:p.blurb,items:p.items.map((it,i)=>({id:p.id+'i'+i,t:it[0],who:it[1],req:!!it[2],mod:it[3]||null}))}));
+
+/* ---------- modules (sample training content) ---------- */
+const MODS=[
+ {id:'m1',name:'The resort and the timeshare model',points:['Owners buy time at the resort; some use weeks, some use points.','Rental guests book like any hotel guest.','Exchange guests are owners from another resort, staying here through an exchange company.','Every guest gets the same welcome, however they booked.'],
+  scen:[{q:'A guest asks what "an owner" means when they hear you greet someone that way. What do you say?',opts:[['"Owners have a share in the resort and come back each year. Every guest gets the same care here."',1,'Clear, short and makes the guest asking feel just as welcome.'],['"Owners are our VIPs, so they get the best rooms."',0,'This tells a guest they rank lower. Keep every guest on equal footing at the desk.'],['"I can\u2019t talk about that."',0,'It is not a secret. A short, friendly answer is fine.']]},
+   {q:'Which guest is staying here through an exchange company?',opts:[['An owner from another resort trading their week to stay here',1,'Right. Their confirmation comes from the exchange company, not from your reservations team.'],['A guest who booked on a travel website',0,'That is a rental guest.'],['An owner of this resort using their own week',0,'That is a home-resort owner.']]}]},
+ {id:'m2',name:'Check-in and check-out',points:['Greet within ten seconds, even if you are busy.','Confirm name, dates, room type and the way they booked.','Check ID and the card for incidentals as your property requires.','Explain parking, wifi, amenities and the checkout time, then point the way.'],
+  scen:[{q:'Three guests are in line and the phone rings. What do you do first?',opts:[['Smile at the line, say you\u2019ll be right with them, and answer the phone with a quick hold',1,'Everyone is acknowledged and nobody waits without knowing.'],['Let the phone ring until the line is gone',0,'A ringing phone tells everyone the desk is overwhelmed.'],['Leave the desk to find help',0,'Ask for help by radio or phone, but stay at the desk.']]},
+   {q:'A guest arrives at 11 a.m. and check-in is at 4 p.m. Their room isn\u2019t clean yet.',opts:[['Check them in early in the system, store their bags, give them pool and lunch tips, and offer a text when the room is ready',1,'They get to start their vacation, and you keep a promise you can keep.'],['Tell them to come back at 4',0,'True, but it starts their stay on a no.'],['Promise the room in 30 minutes',0,'Don\u2019t promise what housekeeping hasn\u2019t confirmed.']]}]},
+ {id:'m3',name:'Owners and exchange guests',points:['Read the confirmation: owner week, points stay, rental or exchange.','Owners may have their own benefits; follow your property\u2019s list, never guess.','If a reservation is missing, look under other names and the exchange number before anything else.','Owner account questions go to owner services, not the desk.'],
+  scen:[{q:'An exchange guest arrives, but you can\u2019t find their reservation.',opts:[['Ask for their exchange confirmation, search by that number and the owner\u2019s name, then call your supervisor if it still isn\u2019t there',1,'Most missing reservations turn up under the confirmation number or another name.'],['Tell them they aren\u2019t booked here',0,'Never send a guest away before you have searched every way and asked a supervisor.'],['Give them any open room',0,'That can cause a double booking. Find the reservation or escalate.']]},
+   {q:'An owner asks you to change how many points their next stay costs.',opts:[['Thank them, explain that owner services handles points, and give them that contact',1,'The desk can\u2019t change an owner account. A clean handoff helps the most.'],['Change it in the system',0,'The desk should not change owner accounts.'],['Tell them it can\u2019t be changed',0,'You don\u2019t know that. Point them to the people who do.']]}]},
+ {id:'m4',name:'Tour desk referrals done right',points:['Sales presentations are optional for guests.','Mention the tour desk once, warmly, if your property asks you to.','A no is a full answer. Never make check-in feel like it depends on a tour.','Hand interested guests to the tour desk; you don\u2019t sell.'],
+  scen:[{q:'A guest asks, "Do I have to go to the sales presentation?"',opts:[['"No, it\u2019s completely optional. If you\u2019re curious, the tour desk is just over there."',1,'Honest and pressure-free. Trust at the desk protects the whole resort.'],['"It\u2019s part of your stay, so please plan on it."',0,'Telling guests it is required when it isn\u2019t can mislead them and harm trust.'],['"I\u2019m not allowed to say."',0,'They deserve a straight answer.']]},
+   {q:'A guest says no to the tour, then asks about the pool.',opts:[['Answer the pool question and don\u2019t bring the tour up again',1,'A no is a full answer.'],['Mention the gift they could get for touring',0,'This turns their no into a negotiation.'],['Note it so the tour desk can call them',0,'They said no. Respect it.']]}]},
+ {id:'m5',name:'Service recovery',points:['Listen to the whole story before you answer.','Say sorry for how it felt, then fix what you can now.','Offer what you are allowed to offer; ask your supervisor for more.','Write it in the shift log so the next agent knows.'],
+  scen:[{q:'A guest says their room smells of smoke and they are upset.',opts:[['Apologize, check for another room right away, and send housekeeping or engineering to the first room',1,'Fix the stay first, then the room.'],['Tell them it\u2019s a non-smoking room so it can\u2019t smell',0,'This argues with the guest\u2019s experience.'],['Offer a refund on the spot',0,'Offer what your property allows, and get a supervisor for anything more.']]},
+   {q:'You fixed a problem for a guest at the end of your shift. What\u2019s left to do?',opts:[['Write it in the shift log so the next agent can follow up',1,'The guest shouldn\u2019t have to tell the story twice.'],['Nothing, it\u2019s fixed',0,'The next shift needs to know.'],['Email your manager at home',0,'Use the shift log your property set up.']]}]},
+ {id:'m6',name:'Safety, privacy and escalation',points:['Never say a guest\u2019s room number out loud or give it to a caller.','Key cards only for registered guests with ID.','Know who to call for medical, security and maintenance emergencies.','When unsure, pause and call your supervisor.'],
+  scen:[{q:'A caller says they are a guest\u2019s husband and asks for the room number.',opts:[['Offer to connect the call to the room without giving the number',1,'This protects the guest and still helps the caller.'],['Give the number since he knows the guest\u2019s name',0,'A name is not proof. Never share room numbers.'],['Hang up',0,'Be helpful within the privacy rule.']]},
+   {q:'Someone at the desk says they locked themselves out and isn\u2019t on the reservation.',opts:[['Kindly explain you can only make keys for registered guests, and offer to call the room or reach the registered guest',1,'Safe and still helpful.'],['Make a key since they know the room number',0,'Knowing the number is not proof.'],['Send security to remove them',0,'Start with help. Call security only if the situation calls for it.']]}]}
+];
+const modColor=id=>COLORS[MODS.findIndex(m=>m.id===id)%COLORS.length];
+
+/* ---------- sample state ---------- */
+function sample(){
+  const pb=freshPb();
+  const mk=(name,startOff,shift,trainer,uptoPhase,partial)=>{
+    const h={id:uid(),name,start:addDays(-startOff),shift,trainer,checks:{},quiz:{},shadow:[],notes:'',log:[]};
+    pb.forEach((p,pi)=>p.items.forEach((it,ii)=>{
+      if(pi<uptoPhase||(pi===uptoPhase&&ii<partial)){h.checks[it.id]={at:iso(parse(h.start).getTime()+Math.max(p.from,0)*DAY-(p.from<0?DAY:0)),by:it.who};if(it.mod)h.quiz[it.mod]={score:100,at:h.checks[it.id].at}}
+    }));
+    h.log.push({at:addDays(-startOff-10),t:'Added to the board'});
+    return h};
+  const hires=[
+    mk('Lena Ortiz',-6,'Morning','Dee Ramos',0,2),
+    mk('Marcus Bell',0,'Swing','Dee Ramos',1,1),
+    mk('Priya Nand',5,'Morning','Tomas Lee',2,3),
+    mk('Jonah Park',16,'Night audit','Tomas Lee',2,4),
+    mk('Ava Collins',27,'Swing','Dee Ramos',4,1),
+    mk('Sam Reyes',96,'Morning','Tomas Lee',6,0)];
+  hires[2].shadow=[{at:addDays(-3),hrs:4,what:'Shadowed morning arrivals'},{at:addDays(-1),hrs:5,what:'Check-outs and key cards'}];
+  return {v:1,pb,hires,sel:hires[2].id,trainSel:hires[2].id,mod:'m1',
+    calc:{hires:12,wage:20,weeksNow:6,weeksNew:4,trainerHrs:40,trainerWage:24,leaveNow:30,leaveNew:20,replace:3500}};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){S=null}
+if(!S||S.v!==1||!Array.isArray(S.hires))S=sample();
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify(S));$('#save').textContent=msg||'Saved in this browser'}catch(_){$('#save').textContent='Couldn\u2019t save in this browser'}}
+function ask(msg,ok,cb){const d=$('#ask');$('#askMsg').textContent=msg;$('#askOk').textContent=ok;d.returnValue='';d.onclose=()=>{if(d.returnValue==='ok')cb()};d.showModal()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- hire math ---------- */
+const dayN=h=>Math.floor((today()-parse(h.start))/DAY)+1;
+const reqItems=p=>p.items.filter(i=>i.req);
+const phaseDone=(h,p)=>reqItems(p).every(i=>h.checks[i.id]);
+function curPhase(h){const i=S.pb.findIndex(p=>!phaseDone(h,p));return i<0?S.pb.length:i}
+function pct(h){const all=S.pb.flatMap(p=>p.items);if(!all.length)return 0;return Math.round(100*all.filter(i=>h.checks[i.id]).length/all.length)}
+function status(h){const c=curPhase(h);if(c>=S.pb.length)return 'done';return dayN(h)>S.pb[c].to?'behind':'ok'}
+const statusText={done:'Signed off',behind:'Behind',ok:'On track'};
+function dayLabel(h){const n=dayN(h);return n<1?`Starts ${fmt(h.start)}`:`Day ${n}`}
+function ring(p,c,size=44){const r=size/2-5,L=2*Math.PI*r;return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="--c:${c}" aria-hidden="true"><circle class="tr" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="5"/><circle class="fg" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="5" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle">${p}%</text></svg>`}
+function log(h,t){h.log.push({at:iso(today()),t})}
+
+/* ---------- team board ---------- */
+function renderTeam(){
+  const st={ok:0,behind:0,done:0};S.hires.forEach(h=>st[status(h)]++);
+  const training=S.hires.length-st.done;
+  $('#teamStats').innerHTML=`<div class="stat"><b>${training}</b><span>in training</span></div><div class="stat good" style="animation-delay:.06s"><b>${st.ok}</b><span>on track</span></div><div class="stat warn" style="animation-delay:.12s"><b>${st.behind}</b><span>behind their phase</span></div><div class="stat" style="animation-delay:.18s;background:var(--sun);color:#1C1A17"><b>${st.done}</b><span>signed off</span></div>`;
+  const cols=S.pb.map((p,i)=>({p,i,hs:S.hires.filter(h=>Math.min(curPhase(h),S.pb.length-1)===i&&status(h)!=='done')}));
+  const doneHs=S.hires.filter(h=>status(h)==='done');
+  $('#board').style.gridTemplateColumns=`repeat(${S.pb.length+1},minmax(200px,1fr))`;
+  $('#board').innerHTML=cols.map(({p,i,hs})=>`<div class="col" data-col="${i}"><h3>${esc(p.name)}<small>${hs.length}</small></h3>${hs.map((h,k)=>card(h,i,k)).join('')||'<div class="empty">No one here</div>'}</div>`).join('')
+    +`<div class="col" data-col="done"><h3>Signed off<small>${doneHs.length}</small></h3>${doneHs.map((h,k)=>card(h,S.pb.length-1,k)).join('')||'<div class="empty">Not yet</div>'}</div>`;
+  $$('.hire',$('#board')).forEach(b=>{
+    b.onclick=()=>{S.sel=b.dataset.id;save();location.hash='#hire'};
+    b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.id)};
+  });
+  $$('.col',$('#board')).forEach(c=>{
+    c.ondragover=e=>{e.preventDefault();c.classList.add('drop')};
+    c.ondragleave=()=>c.classList.remove('drop');
+    c.ondrop=e=>{e.preventDefault();c.classList.remove('drop');const h=S.hires.find(x=>x.id===e.dataTransfer.getData('text/plain'));if(!h)return;
+      const to=c.dataset.col==='done'?S.pb.length:+c.dataset.col;moveTo(h,to);renderTeam()};
+  });
+}
+function card(h,i,k){const s=status(h),c=COLORS[i%COLORS.length];
+  const next=nextItem(h);
+  return `<button class="hire" draggable="true" data-id="${h.id}" style="--c:${c};animation-delay:${k*.05}s"><span class="top">${ring(pct(h),c)}<span><b>${esc(h.name)}</b><small>${dayLabel(h)} · ${esc(h.shift)}</small></span></span>${next?`<small style="margin-top:6px">Next: ${esc(next.t)}</small>`:''}<span class="badge ${s}">${statusText[s]}</span></button>`}
+function nextItem(h){for(const p of S.pb)for(const i of p.items)if(i.req&&!h.checks[i.id])return i;return null}
+function moveTo(h,to){/* moving forward ticks the required steps of skipped phases; moving back clears later phases */
+  const from=curPhase(h);if(to===from)return;
+  S.pb.forEach((p,pi)=>{if(pi<to)reqItems(p).forEach(i=>{if(!h.checks[i.id])h.checks[i.id]={at:iso(today()),by:'manager'}});
+    else p.items.forEach(i=>delete h.checks[i.id])});
+  log(h,to>from?`Moved ahead to ${to>=S.pb.length?'signed off':S.pb[to].name}`:`Moved back to ${S.pb[to].name}`);
+  save();toast(`${h.name}: ${to>=S.pb.length?'signed off':S.pb[to].name}`)}
+
+/* ---------- new hire page ---------- */
+let viewPhase=null;
+function chips(el,selId,on){el.innerHTML='<span class="l">New hire</span>'+S.hires.map(h=>`<button class="chip" type="button" data-id="${h.id}" aria-pressed="${h.id===selId}">${esc(h.name)}</button>`).join('');
+  $$('.chip',el).forEach(b=>b.onclick=()=>on(b.dataset.id))}
+function stepper(h,sel){
+  const n=S.pb.length,W=1000,H=150,xs=S.pb.map((_,i)=>60+i*(W-120)/Math.max(n-1,1)),ys=S.pb.map((_,i)=>[70,48,82,44,76,52,70][i%7]);
+  const c=curPhase(h);let s=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Phases">`;
+  for(let i=0;i<n-1;i++){const L=Math.hypot(xs[i+1]-xs[i],ys[i+1]-ys[i]);s+=`<line class="ln ${i<c?'on':''}" style="--len:${L};animation-delay:${i*.18}s" x1="${xs[i]}" y1="${ys[i]}" x2="${xs[i+1]}" y2="${ys[i+1]}"/>`}
+  S.pb.forEach((p,i)=>{const cls=i<c?'done':i===c?'now':'';s+=`<g class="st ${cls} ${i===sel?'sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.name)}${cls==='done'?', done':cls==='now'?', current':''}">${i===c?`<circle class="halo" cx="${xs[i]}" cy="${ys[i]}" r="12"/>`:''}<circle cx="${xs[i]}" cy="${ys[i]}" r="12"/>${i<c?`<path transform="translate(${xs[i]-6} ${ys[i]-6})" d="M6 0 7.4 4.6 12 6 7.4 7.4 6 12 4.6 7.4 0 6 4.6 4.6Z"/>`:''}<text x="${xs[i]}" y="${ys[i]+34}">${esc(p.name)}</text><text class="sm" x="${xs[i]}" y="${ys[i]+50}">${p.from<1?'before start':p.from===p.to?'day '+p.from:'days '+p.from+'\u2013'+p.to}</text></g>`});
+  return s+'</svg>'}
+function renderHire(){
+  if(!S.hires.length){$('#hireChips').innerHTML='';$('#hireBody').innerHTML='<div class="empty">No new hires yet. Add one on the Team board.</div>';return}
+  let h=S.hires.find(x=>x.id===S.sel)||S.hires[0];S.sel=h.id;
+  chips($('#hireChips'),h.id,id=>{S.sel=id;viewPhase=null;save();renderHire()});
+  const c=curPhase(h),sel=viewPhase??Math.min(c,S.pb.length-1),p=S.pb[sel],s=status(h);
+  const done=phaseDone(h,p),hrs=h.shadow.reduce((a,x)=>a+(+x.hrs||0),0);
+  $('#hireBody').innerHTML=`
+  <div class="phead"><h1 style="margin:0;margin-right:auto">${esc(h.name)}</h1><span class="badge ${s}">${statusText[s]}</span></div>
+  <p class="mono muted" style="margin:0 0 14px">Front desk agent · ${esc(h.shift)} · trainer ${esc(h.trainer||'not set')} · first day ${fmt(h.start)} · ${dayLabel(h)} · ${pct(h)}% of all steps</p>
+  <div class="stepper">${stepper(h,sel)}</div>
+  <div class="two">
+    <div class="panel">
+      <div class="phead"><h2>${esc(p.name)}</h2><span class="mono">${reqItems(p).filter(i=>h.checks[i.id]).length} of ${reqItems(p).length} required</span></div>
+      <p style="margin:0 0 10px">${esc(p.blurb)}</p>
+      <ul class="ticks">${p.items.map(i=>{const ck=h.checks[i.id];return `<li><label class="row"><input class="tick" type="checkbox" data-item="${i.id}" ${ck?'checked':''}><span class="tx"><span class="t">${esc(i.t)}</span>${i.req?' <span class="req" title="Required">*</span>':''}<span class="who">${i.who}</span>${i.mod?`<a class="go" href="#train" data-mod="${i.mod}">Practice</a>`:''}<small>${ck?`Done ${fmt(ck.at)}, ticked by ${ck.by}`:i.who==='trainee'?'The new hire ticks this':`The ${i.who} ticks this`}</small></span></label></li>`}).join('')}</ul>
+      <div class="gate ${done?'ready':''}">${done?(sel<S.pb.length-1?`<b>Phase complete.</b> ${esc(S.pb[sel+1].name)} is next.`:'<b>Every phase is complete. Signed off.</b>'):`<b>${reqItems(p).filter(i=>!h.checks[i.id]).length} required step(s) left</b> before ${sel<S.pb.length-1?esc(S.pb[sel+1].name):'sign-off'}.`}</div>
+    </div>
+    <div class="side">
+      <div class="cardx"><h3>Shadow hours</h3><p class="big" style="margin:4px 0 8px">${hrs}<span class="mono"> hrs</span></p>
+        <div class="row2"><input type="number" id="shHrs" min="0.5" step="0.5" placeholder="Hours" aria-label="Hours"><input type="text" id="shWhat" placeholder="What they worked on" aria-label="What they worked on"></div>
+        <p><button class="btn ghost" id="shAdd" type="button">Log hours</button></p>
+        <ul class="log">${h.shadow.slice().reverse().map(x=>`<li><span>${fmt(x.at)}</span><span>${esc(x.hrs)} h · ${esc(x.what)}</span></li>`).join('')||'<li><span></span><span class="muted">No hours logged yet</span></li>'}</ul></div>
+      <div class="cardx"><h3>Trainer notes</h3><textarea id="hNotes" aria-label="Trainer notes" placeholder="Strengths, what to practice next">${esc(h.notes)}</textarea></div>
+      <div class="cardx"><h3>Activity</h3><ul class="log">${h.log.slice().reverse().slice(0,12).map(x=>`<li><span>${fmt(x.at)}</span><span>${esc(x.t)}</span></li>`).join('')}</ul>
+        <p><button class="btn ghost" id="hRemove" type="button">Remove from the board</button></p></div>
+    </div>
+  </div>`;
+  $$('.st',$('#hireBody')).forEach(g=>{const f=()=>{viewPhase=+g.dataset.i;renderHire()};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+  $$('.tick',$('#hireBody')).forEach(t=>t.onchange=()=>{const it=p.items.find(i=>i.id===t.dataset.item);
+    const before=curPhase(h);
+    if(t.checked){h.checks[it.id]={at:iso(today()),by:it.who};log(h,`Done: ${it.t}`)}else{delete h.checks[it.id];log(h,`Reopened: ${it.t}`)}
+    save();const after=curPhase(h);
+    if(after>before){toast(after>=S.pb.length?`${h.name} is signed off`:`${h.name} moved on to ${S.pb[after].name}`);viewPhase=null}
+    renderHire()});
+  $$('.go',$('#hireBody')).forEach(a=>a.onclick=()=>{S.mod=a.dataset.mod;S.trainSel=h.id;save()});
+  $('#shAdd').onclick=()=>{const hr=parseFloat($('#shHrs').value),w=$('#shWhat').value.trim();if(!(hr>0)){$('#shHrs').focus();return}
+    h.shadow.push({at:iso(today()),hrs:hr,what:w||'Shadow shift'});log(h,`Logged ${hr} shadow hours`);save();renderHire()};
+  $('#hNotes').oninput=e=>{h.notes=e.target.value;save()};
+  $('#hRemove').onclick=()=>ask(`Remove ${h.name} from the board?`,'Remove',()=>{S.hires=S.hires.filter(x=>x!==h);S.sel=S.hires[0]?.id;save();toast('Removed');renderHire()});
+}
+
+/* ---------- training ---------- */
+let answers={},picks={};
+function renderTrain(){
+  const h=S.hires.find(x=>x.id===S.trainSel)||S.hires[0];
+  if(h)S.trainSel=h.id;
+  chips($('#trainChips'),h?.id,id=>{S.trainSel=id;answers={};picks={};save();renderTrain()});
+  $('#trainChips').querySelector('.l').textContent='Practicing';
+  $('#mods').innerHTML=MODS.map((m,k)=>{const q=h?.quiz[m.id];return `<button class="mod" type="button" data-m="${m.id}" aria-pressed="${S.mod===m.id}" style="--c:${modColor(m.id)};animation-delay:${k*.05}s"><span class="mono">Module ${k+1} · ${m.scen.length} situations</span><h3>${esc(m.name)}</h3>${q?`<span class="badge ${q.score>=80?'done':'behind'}">${q.score>=80?'Passed':'Try again'} · ${q.score}%</span>`:'<span class="badge">Not started</span>'}</button>`}).join('');
+  $$('.mod').forEach(b=>b.onclick=()=>{S.mod=b.dataset.m;answers={};picks={};save();renderTrain();$('#quiz').scrollIntoView({behavior:'smooth',block:'start'})});
+  const m=MODS.find(x=>x.id===S.mod)||MODS[0];
+  const all=m.scen.length,got=Object.keys(answers).length,right=Object.values(answers).filter(Boolean).length;
+  $('#quiz').innerHTML=`<h2>${esc(m.name)}</h2><div class="cardx" style="margin:0 0 16px"><h3>What to teach</h3><ul class="pts">${m.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   ${m.scen.map((sc,si)=>{const a=answers[si];return `<div class="scen" style="animation-delay:${si*.08}s"><p class="mono muted" style="margin:0 0 4px">Situation ${si+1} of ${all}</p><p class="q">${esc(sc.q)}</p>${sc.opts.map((o,oi)=>{const chosen=a!==undefined&&picks[si]===oi;const cls=a===undefined?'':(o[1]?'right':(chosen?'wrong':''));return `<button class="opt ${cls}" type="button" data-s="${si}" data-o="${oi}" ${a!==undefined?'disabled':''}>${esc(o[0])}</button>${a!==undefined&&(chosen||o[1])?`<p class="why">${o[1]?'<b>Best answer.</b> ':'<b>Not quite.</b> '}${esc(o[2])}</p>`:''}`}).join('')}</div>`}).join('')}
+   <div class="score">${got===all?`<b>${Math.round(100*right/all)}%</b><span>${right} of ${all} right${h?` for ${esc(h.name)}`:''}. ${Math.round(100*right/all)>=80?'Module passed and signed off.':'80% passes. Try it again.'}</span><button class="btn ghost" id="again" type="button">Try again</button>`:`<span class="mono">${got} of ${all} answered</span>`}</div>`;
+  $$('.opt',$('#quiz')).forEach(b=>b.onclick=()=>{const si=+b.dataset.s,oi=+b.dataset.o;answers[si]=!!m.scen[si].opts[oi][1];picks[si]=oi;
+    const keys=Object.keys(answers);
+    if(keys.length===all&&h){const sc=Math.round(100*keys.filter(k=>answers[k]).length/all);h.quiz[m.id]={score:sc,at:iso(today())};
+      const it=S.pb.flatMap(p=>p.items).find(i=>i.mod===m.id);
+      if(sc>=80&&it&&!h.checks[it.id]){h.checks[it.id]={at:iso(today()),by:'trainee'};log(h,`Passed ${m.name} (${sc}%)`);toast(`${h.name} passed ${m.name}`)}else log(h,`Practiced ${m.name}: ${sc}%`);save()}
+    renderTrain()});
+  const ag=$('#again');if(ag)ag.onclick=()=>{answers={};picks={};renderTrain()};
+}
+
+/* ---------- business case ---------- */
+const SL=[['hires','Front desk agents hired per year',1,60,1,''],['wage','New agent hourly wage',10,45,1,'$'],['weeksNow','Weeks until a new agent works solo today',1,16,1,''],['weeksNew','Weeks until solo with this system (your goal)',1,16,1,''],['trainerHrs','Trainer hours spent per new hire',5,120,5,''],['trainerWage','Trainer hourly wage',10,50,1,'$'],['leaveNow','New agents who leave in 90 days today (%)',0,80,1,''],['leaveNew','Your goal for leaving in 90 days (%)',0,80,1,''],['replace','Cost to replace one agent (hiring, training, overtime)',500,10000,250,'$']];
+function money(n){return '$'+Math.round(n).toLocaleString()}
+function caseNums(){const c=S.calc,weekHrs=40,ramp=0.5;/* while ramping, an agent is treated as half as productive */
+  const rampNow=c.hires*c.weeksNow*weekHrs*c.wage*ramp,rampNew=c.hires*Math.min(c.weeksNew,c.weeksNow)*weekHrs*c.wage*ramp;
+  const trainer=c.hires*c.trainerHrs*c.trainerWage;
+  const turnNow=c.hires*c.leaveNow/100*c.replace,turnNew=c.hires*Math.min(c.leaveNew,c.leaveNow)/100*c.replace;
+  const nowT=rampNow+trainer+turnNow,newT=rampNew+trainer+turnNew;
+  return {rampNow,rampNew,trainer,turnNow,turnNew,nowT,newT,save:nowT-newT,stay:Math.round(c.hires*(c.leaveNow-Math.min(c.leaveNew,c.leaveNow))/100),weeks:Math.max(0,c.weeksNow-c.weeksNew)}}
+function renderCase(){
+  const c=S.calc;
+  $('#sliders').innerHTML=SL.map(([k,l,mn,mx,st,u])=>`<div class="slider"><label for="s-${k}">${l}<output id="o-${k}">${u}${c[k].toLocaleString()}</output></label><input type="range" id="s-${k}" min="${mn}" max="${mx}" step="${st}" value="${c[k]}"></div>`).join('')+'<p class="mono muted">A ramping agent is counted as half as productive for the weeks before they work solo, on 40-hour weeks.</p>';
+  SL.forEach(([k,,,,,u])=>{$('#s-'+k).oninput=e=>{c[k]=+e.target.value;$('#o-'+k).textContent=u+c[k].toLocaleString();save();caseOut()}});
+  caseOut();
+  const V=[['#2340C8','Same training every time','Every agent learns the same standards, in the same order, whoever trains them.'],['#6f7f52','Faster to solo shifts','Clear phases and practice situations shorten the weeks of shadowing.'],['#D93A22','A record of sign-offs','Who signed off what, and when, if a manager or auditor asks.'],['#b38a00','Better owner experience','Owners and exchange guests get an agent who knows the difference on day one.']];
+  $('#values').innerHTML=V.map(([col,t,d],k)=>`<div class="value" style="--c:${col};animation-delay:${k*.07}s"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="3 4"/><path transform="translate(12 12)" fill="${col}" d="M8 0 9.9 6.1 16 8 9.9 9.9 8 16 6.1 9.9 0 8 6.1 6.1Z"/></svg><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('');
+}
+function caseOut(){const n=caseNums(),c=S.calc,mx=Math.max(n.nowT,1);
+  $('#caseOut').innerHTML=`<p class="mono" style="margin:0">Yearly cost of getting new agents up to speed</p>
+  <div class="bars"><div class="barrow"><div class="lab"><span>Today</span><span>${money(n.nowT)}</span></div><div class="track"><div class="fill" style="width:${100*n.nowT/mx}%;background:var(--path)"></div></div></div>
+  <div class="barrow"><div class="lab"><span>With this system</span><span>${money(n.newT)}</span></div><div class="track"><div class="fill" style="width:${100*n.newT/mx}%;background:var(--link)"></div></div></div></div>
+  <p class="mono" style="margin:0">Possible yearly savings</p><p class="big" style="margin:4px 0 12px">${money(n.save)}</p>
+  <p style="margin:0">That is ${n.weeks} fewer week${n.weeks===1?'':'s'} of ramp-up per agent and about ${n.stay} more agent${n.stay===1?'':'s'} staying past 90 days each year, on your numbers.</p>`;
+  $('#pitchText').textContent=pitch(n,c)}
+function pitch(n,c){return `New front desk agent onboarding: the business case
+
+The problem
+We hire about ${c.hires} front desk agents a year. Today a new agent takes about ${c.weeksNow} weeks to work solo, and about ${c.leaveNow}% leave within 90 days.
+
+The proposal
+A 90-day onboarding system with six phases, from paperwork before day one to a full sign-off. Each phase has clear steps, a named trainer, practice situations for owners, exchange guests and tour desk referrals, and a record of who signed off what.
+
+What it could save (our own numbers)
+- Ramp-up time: from ${c.weeksNow} to ${Math.min(c.weeksNew,c.weeksNow)} weeks per agent
+- Agents leaving in 90 days: from ${c.leaveNow}% to ${Math.min(c.leaveNew,c.leaveNow)}%
+- Yearly cost of onboarding today: ${money(n.nowT)}
+- Yearly cost with the system: ${money(n.newT)}
+- Possible yearly savings: ${money(n.save)}
+
+Why it matters for an owner resort
+Owners return every year and remember how the desk treated them. Consistent training protects owner trust, keeps tour referrals honest and pressure-free, and gives managers a clear record.
+
+Next step
+A 90-day pilot with the next ${Math.min(3,c.hires)} new hire${Math.min(3,c.hires)===1?'':'s'}, measuring weeks to solo and 90-day retention against today.`}
+
+/* ---------- playbook ---------- */
+function renderPb(){
+  $('#pb').innerHTML=S.pb.map((p,pi)=>`<div class="pb"><h3><span class="badge" style="margin:0">${p.from<1?'before start':p.from===p.to?'day '+p.from:'days '+p.from+'\u2013'+p.to}</span>${esc(p.name)}</h3>
+   ${p.items.map((it,ii)=>`<div class="pbi"><input type="text" value="${esc(it.t)}" data-p="${pi}" data-i="${ii}" data-k="t" aria-label="Step"><select data-p="${pi}" data-i="${ii}" data-k="who" aria-label="Who ticks it">${['trainee','trainer','manager'].map(w=>`<option ${w===it.who?'selected':''}>${w}</option>`).join('')}</select><label class="rq"><input type="checkbox" data-p="${pi}" data-i="${ii}" data-k="req" ${it.req?'checked':''}> Required</label><button class="x" type="button" data-p="${pi}" data-i="${ii}" data-k="del" aria-label="Remove step">\u00d7</button></div>`).join('')}
+   <p><button class="btn ghost" type="button" data-add="${pi}">Add a step</button></p></div>`).join('');
+  $$('#pb [data-k]').forEach(el=>{const it=()=>S.pb[+el.dataset.p].items[+el.dataset.i];
+    if(el.dataset.k==='del')el.onclick=()=>{S.pb[+el.dataset.p].items.splice(+el.dataset.i,1);save();renderPb()};
+    else el.onchange=el.oninput=()=>{const v=el.type==='checkbox'?el.checked:el.value;it()[el.dataset.k]=v;save()}});
+  $$('#pb [data-add]').forEach(b=>b.onclick=()=>{const p=S.pb[+b.dataset.add];p.items.push({id:p.id+'x'+uid(),t:'New step',who:'trainer',req:false,mod:null});save();renderPb();const ins=$$(`#pb input[data-p="${b.dataset.add}"][data-k="t"]`);ins[ins.length-1].select()});
+}
+$('#resetPb').onclick=()=>ask('Put the sample playbook back? Your edits to steps are replaced.','Restore',()=>{S.pb=freshPb();save();renderPb();toast('Sample playbook restored')});
+
+/* ---------- add hire ---------- */
+$('#addHire').onclick=()=>{$('#hireForm').reset();$('#fStart').value=addDays(7);$('#dlg').showModal();$('#fName').focus()};
+$('#dlg').onclose=()=>{if($('#dlg').returnValue!=='ok')return;const name=$('#fName').value.trim();if(!name)return;
+  const h={id:uid(),name,start:$('#fStart').value||addDays(7),shift:$('#fShift').value,trainer:$('#fTrainer').value.trim(),checks:{},quiz:{},shadow:[],notes:'',log:[]};
+  log(h,'Added to the board');S.hires.push(h);save();toast(`${name} added`);renderTeam()};
+
+/* ---------- backup ---------- */
+$('#bkSave').onclick=async()=>{const txt=JSON.stringify({app:'Front Desk Ready',saved:new Date().toISOString(),data:S},null,1),name='front-desk-ready-backup-'+iso(today())+'.json';
+  if(window.claude&&window.claude.use){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:name,data:txt});$('#bkMsg').textContent='Saved.';return}}catch(_){$('#bkMsg').textContent='The backup wasn\u2019t saved.';return}}
+  const blob=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('#bkMsg').textContent='Downloaded.'};
+$('#bkLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='Front Desk Ready'||!j.data||!Array.isArray(j.data.hires))throw 0;S=j.data;save();$('#bkMsg').textContent='Loaded.';route()}catch(_){$('#bkMsg').textContent='That file isn\u2019t a Front Desk Ready backup.'}};r.readAsText(f);e.target.value=''};
+$('#bkReset').onclick=()=>ask('Start over with the sample team? Everything here is replaced.','Start over',()=>{S=sample();save();toast('Sample data loaded');route()});
+
+/* ---------- routing ---------- */
+const VIEWS={team:renderTeam,hire:renderHire,train:renderTrain,case:renderCase,playbook:renderPb};
+function route(){const v=(location.hash.slice(1)||'team');const k=VIEWS[v]?v:'team';
+  $$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===k));
+  $$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(k!=='hire')viewPhase=null;
+  VIEWS[k]();window.scrollTo({top:0})}
+addEventListener('hashchange',route);
+save();route();
+</script>
+</body>
+</html>
